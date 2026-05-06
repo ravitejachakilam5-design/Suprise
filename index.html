@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prove You Know Me ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0d1b2a;
+      --bg-3: #1a103d;
+      --glass: rgba(255, 255, 255, 0.10);
+      --glass-strong: rgba(255, 255, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #f8fbff;
+      --muted: #b9c8da;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --accent-3: #ffd166;
+      --success: #4ade80;
+      --error: #ff7b7b;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      font-family: 'Outfit', sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.18), transparent 22%),
+        radial-gradient(circle at 85% 15%, rgba(124, 92, 255, 0.24), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(255, 209, 102, 0.12), transparent 20%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      color: var(--text);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatBlob 12s ease-in-out infinite;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      background: rgba(0, 212, 255, 0.22);
+      top: -80px;
+      left: -60px;
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      background: rgba(124, 92, 255, 0.20);
+      bottom: -120px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.9);
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 760px);
+      padding: 2.6rem 2rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: translateX(-100%);
+      animation: shine 5s linear infinite;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #eef6ff;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .script-line {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: #ffd9f7;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 18px rgba(255, 180, 230, 0.22);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ffffff, #b6f0ff, #d9c7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      animation: heroReveal 1.2s ease forwards 0.2s;
+    }
+
+    .subtitle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+      min-height: 58px;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+
+    #quiz-section {
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.2s;
+    }
+
+    .question-box {
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    #question {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #eef8ff;
+      line-height: 1.5;
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    #answer-input {
+      width: min(100%, 340px);
+      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      outline: none;
+      background: rgba(12, 20, 36, 0.7);
+      color: white;
+      font-size: 1rem;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px transparent, 0 8px 30px rgba(0,0,0,0.18);
+      transition: 0.3s ease;
+    }
+
+    #answer-input::placeholder {
+      color: #9fb0c7;
+    }
+
+    #answer-input:focus {
+      border-color: rgba(0,212,255,0.55);
+      box-shadow: 0 0 0 4px rgba(0,212,255,0.14), 0 10px 30px rgba(0,0,0,0.22);
+      transform: translateY(-2px);
+    }
+
+    .next-button {
+      padding: 1rem 1.6rem;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 14px 35px rgba(65, 130, 255, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .next-button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(65, 130, 255, 0.42);
+      filter: brightness(1.08);
+    }
+
+    .next-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    #feedback {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .audio-controls {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .audio-controls button {
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .audio-controls button:hover {
+      transform: scale(1.12);
+    }
+
+    .audio-controls input {
+      width: 110px;
+      accent-color: #7c5cff;
+    }
+
+    .floating-emoji,
+    .spark {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-emoji {
+      font-size: 1.4rem;
+      opacity: 0.85;
+    }
+
+    .spark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0));
+      box-shadow: 0 0 12px rgba(255,255,255,0.9);
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+    }
+
+    @keyframes shine {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(20px) translateX(10px) scale(1.08); }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 2rem 1.2rem;
+        border-radius: 24px;
+      }
+
+      .input-wrap {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #answer-input,
+      .next-button {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .audio-controls {
+        right: 10px;
+        bottom: 10px;
+        padding: 0.65rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <div class="badge">🌌 A tiny challenge before your surprise</div>
+    <div class="script-line">Hey beautiful...</div>
+    <h1>Prove You Know Me</h1>
+
+    <div class="subtitle-wrap">
+      <p class="subtitle">
+        Answer this sweet little question correctly and unlock something special made just for you. 💖
+      </p>
+    </div>
+
+    <div id="quiz-section">
+      <div class="question-box">
+        <p id="question"></p>
+      </div>
+
+      <div class="input-wrap">
+        <input
+          type="text"
+          id="answer-input"
+          placeholder="Type your answer here..."
+          onkeypress="if(event.key==='Enter') checkAnswer()"
+        />
+        <button class="next-button" onclick="checkAnswer()">Unlock Surprise ✨</button>
+      </div>
+
+      <p id="feedback"></p>
+    </div>
+  </div>
+
+  <div class="audio-controls">
+    <button id="play-pause"><span class="play-icon">▶️</span></button>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5" />
+  </div>
+
+  <audio id="birthday-song" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script>
+    const audio = document.getElementById('birthday-song');
+    const playPauseBtn = document.getElementById('play-pause');
+    const volumeControl = document.getElementById('volume');
+    const starsContainer = document.getElementById('stars');
+    let isPlaying = false;
+    let currentQuestion = null;
+
+    audio.volume = volumeControl.value;
+
+    const questions = [
+      {
+        question: "What special name do I call you? 🌟",
+        answers: ['maddy', 'maddie', 'Maddy', 'Maddie']
+      },
+      {
+        question: "What name did I give you? 🌟",
+        answers: ['maddy', 'maddie', 'Maddy', 'Maddie']
+      },
+      {
+        question: "What name did I give you? 🌟",
+        answers: ['maddy', 'maddie', 'Maddy', 'Maddie']
+      }
+    ];
+
+    function setRandomQuestion() {
+      currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+      document.getElementById('question').textContent = currentQuestion.question;
+    }
+
+    function checkAnswer() {
+      const answerInput = document.getElementById('answer-input');
+      const userAnswer = answerInput.value.trim().toLowerCase();
+      const feedback = document.getElementById('feedback');
+
+      if (!currentQuestion) {
+        setRandomQuestion();
+        answerInput.focus();
+        return;
+      }
+
+      if (userAnswer === '') {
+        feedback.textContent = 'Please type something first 😊';
+        feedback.style.color = '#ffd166';
+        feedback.style.display = 'block';
+        return;
+      }
+
+      const isCorrect = currentQuestion.answers.some(
+        answer => userAnswer.includes(answer) || answer.includes(userAnswer)
+      );
+
+      if (isCorrect) {
+        feedback.textContent = '🎉 Correct! Unlocking your surprise...';
+        feedback.style.color = '#4ade80';
+        feedback.style.display = 'block';
+
+        gsap.to('.container', {
+          y: -10,
+          boxShadow: '0 24px 80px rgba(124,92,255,0.35)',
+          duration: 0.5
+        });
+
+        burstCelebration();
+
+        setTimeout(() => {
+          gsap.to('.container', {
+            scale: 0.88,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              window.location.href = "cake.html";
+            }
+          });
+        }, 1700);
+      } else {
+        feedback.textContent = '❌ Awww, not quite. Try again 💭';
+        feedback.style.color = '#ff8f8f';
+        feedback.style.display = 'block';
+        answerInput.value = '';
+        answerInput.focus();
+
+        gsap.fromTo('.container',
+          { x: -8 },
+          { x: 8, duration: 0.08, repeat: 5, yoyo: true, clearProps: 'x' }
+        );
+      }
+    }
+
+    function createStars() {
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        star.style.opacity = Math.random();
+        star.style.transform = `scale(${Math.random() * 1.6 + 0.5})`;
+        starsContainer.appendChild(star);
+      }
+    }
+
+    function createFloatingElements() {
+      const items = ['✨', '💙', '🌙', '💫'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = Math.random() > 0.35 ? 'floating-emoji' : 'spark';
+
+          if (el.className === 'floating-emoji') {
+            el.textContent = items[Math.floor(Math.random() * items.length)];
+            el.style.fontSize = (Math.random() * 16 + 12) + 'px';
+          }
+
+          el.style.left = Math.random() * 100 + 'vw';
+          el.style.top = '100vh';
+          document.body.appendChild(el);
+
+          gsap.to(el, {
+            y: -(window.innerHeight + 180),
+            x: '+=' + (Math.random() * 160 - 80),
+            rotation: Math.random() * 160 - 80,
+            opacity: 0.2,
+            duration: Math.random() * 6 + 5,
+            ease: 'power1.out',
+            onComplete: () => el.remove()
+          });
+        }, i * 220);
+      }
+    }
+
+    function burstCelebration() {
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-emoji';
+        el.textContent = ['✨', '💖', '🌟', '🎉'][Math.floor(Math.random() * 4)];
+        el.style.left = '50%';
+        el.style.top = '50%';
+        document.body.appendChild(el);
+
+        gsap.to(el, {
+          x: Math.random() * 360 - 180,
+          y: Math.random() * 260 - 130,
+          opacity: 0,
+          scale: Math.random() * 1.8 + 0.8,
+          duration: 1.1,
+          ease: 'power2.out',
+          onComplete: () => el.remove()
+        });
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        playPauseBtn.innerHTML = '<span class="play-icon">▶️</span>';
+      } else {
+        audio.play();
+        playPauseBtn.innerHTML = '<span class="play-icon">⏸️</span>';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    volumeControl.addEventListener('input', () => {
+      audio.volume = volumeControl.value;
+    });
+
+    window.addEventListener('load', () => {
+      createStars();
+      setRandomQuestion();
+      document.getElementById('answer-input').focus();
+
+      setTimeout(() => {
+        audio.play()
+          .then(() => {
+            isPlaying = true;
+            playPauseBtn.innerHTML = '<span class="play-icon">⏸️</span>';
+          })
+          .catch(() => {});
+      }, 900);
+    });
+
+    setInterval(createFloatingElements, 3500);
+    createFloatingElements();
+  </script>
+</body>
+</html>
